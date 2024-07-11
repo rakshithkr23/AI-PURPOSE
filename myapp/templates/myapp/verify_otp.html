@@ -1,0 +1,13 @@
+<!-- templates/myapp/verify_otp.html -->
+
+{% extends 'myapp/main.html' %}
+
+{% block content %}
+<h2>Verify OTP</h2>
+<form method="post">
+    {% csrf_token %}
+    <label for="otp">OTP:</label>
+    <input type="text" name="otp" required>
+    <button type="submit">Verify</button>
+</form>
+{% endblock %}

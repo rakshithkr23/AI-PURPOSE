@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--font-family-->
+    <link href="https://fonts.googleapis.com/css?family=Poppins:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
+    <!-- title of site -->
+    <title>AIPURPOSE Landing Page</title>
+    <!--main css file-->
+    <link rel="stylesheet" type="text/css" href="static/myapp/css/assets/css/style.css">
+    <!-- For favicon png -->
+    <link rel="shortcut icon" type="image/icon" href="static/myapp/css/assets/logo/favicon.png"/>
+    <!--font-awesome.min.css-->
+    <link rel="stylesheet" href="static/myapp/css/assets/css/font-awesome.min.css">
+    <!--linear icon css-->
+    <link rel="stylesheet" href="static/myapp/css/assets/css/linearicons.css">
+    <!--animate.css-->
+    <link rel="stylesheet" href="static/myapp/css/assets/css/animate.css">
+    <!--flaticon.css-->
+    <link rel="stylesheet" href="static/myapp/css/assets/css/flaticon.css">
+    <!--slick.css-->
+    <link rel="stylesheet" href="static/myapp/css/assets/css/slick.css">
+    <link rel="stylesheet" href="static/myapp/css/assets/css/slick-theme.css">
+    <!--bootstrap.min.css-->
+    <link rel="stylesheet" href="static/myapp/css/assets/css/bootstrap.min.css">
+    <!-- bootsnav -->
+    <link rel="stylesheet" href="static/myapp/css/assets/css/bootsnav.css">
+    <!--style.css-->
+    <link rel="stylesheet" href="static/myapp/css/assets/css/style.css">
+    <!--responsive.css-->
+    <link rel="stylesheet" href="static/myapp/css/assets/css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <title>AI Tools</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'myapp/css/assets/css/results.css' %}">
+
+    <link rel="stylesheet" href="{% static 'myapp/css/assets/css/style.css' %}">
+
+</head>
+<body>
+    <div class="search-container">
+        <div class="search-box">
+            <h3>Search</h3>
+            <form id="search-form" method="get" action="{% url 'search_tools' %}">
+                <input type="text" name="query" placeholder="Ex: Email, image generators, converters" />
+                <button type="button" class="search-button" onclick="document.getElementById('search-form').submit()">Search <i data-feather="search"></i></button>
+                <button type="button"class="home-button"> <a href="{% url 'home' %}">home</a></button>
+            </form>
+        </div>
+    </div>
+    <!-- Search Results Display -->
+     
+<section>
+{% block content %}
+<h1>Tools in {{ category }}</h1>
+<div class="tool-list">
+    {% for tool in tools %}
+    
+    <div class="col-lg-2 col-md-4 col-sm-6 mb-4">
+        <div class="tool-card p-3 {% if tool.tool_name == '' %}red{% endif %}">
+            <div class="d-flex align-items-center mb-3">
+                <img src="{{ tool.tool_image.url }}" alt="Tool image" class="tool-logo">
+                <div class="ml-3">
+                    <div class="tool-name">{{ tool.tool_name }}</div>
+                    <div class="tool-purpose">{{ tool.tool_purpose }}</div>
+                </div>
+            </div>
+            <div class="install mt-3 d-flex justify-content-between align-items-center">
+                <span class="tool-category">{{ tool.category }}</span>
+                <a href="{{ tool.tool_url }}" class="text-primary">View&nbsp;<i class="fa fa-angle-right"></i></a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
+</section>
+  
+    <script src="static/myapp/js/jquery.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/modernizr/2.8.3/modernizr.min.js"></script>
+    <script src="static/myapp/js/bootstrap.min.js"></script>
+    <script src="static/myapp/js/bootsnav.js"></script>
+    <script src="static/myapp/js/feather.min.js"></script>
+    <script src="static/myapp/js/jquery.counterup.min.js"></script>
+    <script src="static/myapp/js/waypoints.min.js"></script>
+    <script src="static/myapp/js/slick.min.js"></script>
+    <script src="static/myapp/js/custom.js"></script>
+    <script src="{% static 'myapp/search.js' %}"></script>
+</body>
+</html>

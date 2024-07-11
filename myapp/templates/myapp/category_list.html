@@ -1,0 +1,10 @@
+{% extends 'myapp/main.html' %}
+
+{% block content %}
+<h1>Categories</h1>
+<ul>
+    {% for category in categories %}
+    <li><a href="{% url 'tools_by_category' category %}">{{ category }}</a></li>
+    {% endfor %}
+</ul>
+{% endblock %}
