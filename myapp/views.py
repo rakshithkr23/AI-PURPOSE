@@ -37,6 +37,7 @@ def load_more_aitools(request):
             'tool_image_url': tool.tool_image.url,
             'tool_url': tool.tool_url,
         })
+    print(aitools_data)  # Debugging line
     return JsonResponse(aitools_data, safe=False)
 
 def search_tools(request):

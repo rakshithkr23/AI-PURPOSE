@@ -1,9 +1,15 @@
 document.addEventListener('DOMContentLoaded', function() {
     let offset = 20;  // Starting point for loading more tools
     const loadMoreBtn = document.getElementById('load-more-btn');
+
     loadMoreBtn.addEventListener('click', function() {
-        fetch(`/load-more-aitools/?offset=${offset}`)
-            .then(response => response.json())
+        fetch(`/load-more-aitools/?offset=${offset}`)  // Correct URL
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok ' + response.statusText);
+                }
+                return response.json();
+            })
             .then(data => {
                 const container = document.getElementById('tool-cards-container');
                 data.forEach(tool => {
@@ -21,8 +27,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             </div>
                             <div class="install mt-3 d-flex justify-content-between align-items-center">
                                 <span class="tool-category">${tool.category}</span>
-                                 <button class="visit-btn" onclick="window.location.href='{{ tool.tool_url }}'">Visit</button>
-
+                                <button class="visit-btn" onclick="window.location.href='${tool.tool_url}'">Visit</button>
                             </div>
                         </div>`;
                     container.appendChild(toolCard);
@@ -31,6 +36,9 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (data.length < 15) {
                     loadMoreBtn.style.display = 'none';  // Hide button if no more tools to load
                 }
+            })
+            .catch(error => {
+                console.error('Error:', error);
             });
     });
 });
