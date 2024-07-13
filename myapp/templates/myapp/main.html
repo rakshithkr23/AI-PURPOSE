@@ -309,38 +309,36 @@
 	  <section id="tool-list" class="tool-list">
 		<div class="section-header">
 			<h2>AI TOOLS</h2>
-			<p></p>
-		</div><!--/.section-header-->
-        <div class="container mt-5">
-            <div class="row" id="tool-cards-container">
-                {% for tool in aitools %}
-                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-                    <div class="tool-card p-3">
-                        <div class="d-flex align-items-center mb-3">
-                            <img src="{{ tool.tool_image.url }}" alt="Tool Logo" class="tool-logo">
-                            <div class="ml-3">
-                                <div class="tool-name">{{ tool.tool_name }}</div>
-                                <div class="tool-purpose">{{ tool.tool_purpose }}</div>
-                               
-                            </div>
-                        </div>
-                        <div class="install mt-3 d-flex justify-content-between align-items-center">
-                            <span class="tool-category">{{ tool.category }}</span>
-						   <button class="visit-btn" onclick="window.location.href='{{ tool.tool_url }}'">Visit</button>
-
-                        </div>
-                    </div>
-                </div>
-                {% endfor %}
-            </div>
-            <div class="text-center mt-4">
-			
-			<div id="seemore"><button id="load-more-btn" class="btn btn-primary" >See More</button></div>
-				
+		</div>
+		<div class="container mt-5">
+			<div class="row" id="tool-cards-container">
+				{% for tool in aitools %}
+				<div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+					<div class="tool-card p-3">
+						<div class="d-flex align-items-center mb-3">
+							<img src="{{ tool.tool_image.url }}" alt="Tool Logo" class="tool-logo">
+							<div class="ml-3">
+								<div class="tool-name">{{ tool.tool_name }}</div>
+								<div class="tool-purpose">{{ tool.tool_purpose }}</div>
+							</div>
+						</div>
+						<div class="install mt-3 d-flex justify-content-between align-items-center">
+							<span class="tool-category">{{ tool.category }}</span>
+							<button class="visit-btn" onclick="window.location.href='{{ tool.tool_url }}'">Visit</button>
+						</div>
+					</div>
+				</div>
+				{% endfor %}
 			</div>
-        </div>
-    </section>
-    <script src="{% static 'myapp/js/seemore.js' %}"></script>
+			<div class="text-center mt-4">
+				<div id="seemore">
+					<button id="load-more-btn" class="btn btn-primary">See More</button>
+				</div>
+			</div>
+		</div>
+	</section>
+
+<script src="{% static 'myapp/js/seemore.js' %}"></script>
 
 		<!--explore start -->
 		<section id="explore" class="explore">
