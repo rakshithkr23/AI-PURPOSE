@@ -1,10 +1,25 @@
 {% extends 'myapp/main.html' %}
 
 {% block content %}
-<h1>Categories</h1>
-<ul>
-    {% for category in categories %}
-    <li><a href="{% url 'tools_by_category' category %}">{{ category }}</a></li>
+<h1>Tools in {{ category }}</h1>
+<div class="row" id="tool-cards-container">
+    {% for tool in tools %}
+    <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+        <div class="tool-card p-3">
+            <div class="d-flex align-items-center mb-3">
+                <img src="{{ tool.tool_image.url }}" alt="Tool Logo" class="tool-logo">
+                <div class="ml-3">
+                    <div class="tool-name">{{ tool.tool_name }}</div>
+                    <div class="tool-purpose">{{ tool.tool_purpose }}</div>
+                    <div class="tool-description">{{ tool.description }}</div>
+                </div>
+            </div>
+            <div class="install mt-3 d-flex justify-content-between align-items-center">
+                <span class="tool-category">{{ tool.category }}</span>
+                <button class="visit-btn" onclick="window.location.href='{{ tool.tool_url }}'">Visit</button>
+            </div>
+        </div>
+    </div>
     {% endfor %}
-</ul>
+</div>
 {% endblock %}

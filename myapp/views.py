@@ -50,6 +50,7 @@ def search_tools(request):
 
     return render(request, 'myapp/search_results.html', {'results': results, 'query': query})
 
+
 def tools_by_category(request, category):
     tools = AITool.objects.filter(category=category)
     categories = AITool.objects.values_list('category', flat=True).distinct()
