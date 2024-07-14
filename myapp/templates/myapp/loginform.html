@@ -1,4 +1,3 @@
-<!-- templates/myapp/loginform.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,16 +12,18 @@
     <form action="{% url 'login' %}" method="POST" class="form login">
       {% csrf_token %}
       <div class="form__field">
+        <img src="{% static 'C:\Users\minha\aipurpose\myapp\static\myapp\css\assets\images\namelogo.png.png' %}" alt="Logo" class="form__logo">
+      </div>
+      <div class="form__field">
         <label for="login__username"><svg class="icon"><use xlink:href="#user"></use></svg><span class="hidden">Username</span></label>
         <input id="login__username" type="text" name="username" class="form__input" placeholder="Username" required>
       </div>
       <div class="form__field">
         <label for="login__password"><svg class="icon"><use xlink:href="#lock"></use></svg><span class="hidden">Password</span></label>
         <input id="login__password" type="password" name="password" class="form__input" placeholder="Password" required>
-        <div class="form__field">
-          <input type="checkbox" id="show-password" onclick="togglePassword()"> 
-        </div>
-
+      </div>
+      <div class="form__field">
+        <input type="checkbox" id="show-password" onclick="togglePassword()"> Show Password
       </div>
       <div class="form__field">
         <input type="submit" value="Sign In">
@@ -30,7 +31,6 @@
     </form>
     <p class="text--center">Not a member? <a href="{% url 'signup' %}">Sign up now</a> <svg class="icon"><use xlink:href="#arrow-right"></use></svg></p>
   </div>
-
 
   <script>
     function togglePassword() {
