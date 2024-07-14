@@ -132,24 +132,25 @@
         <!-- End Header Navigation -->
 
         <!-- Collect the nav links, forms, and other content for toggling -->
-        <div class="collapse navbar-collapse menu-ui-design" id="navbar-menu">
-            <ul class="nav navbar-nav navbar-right" data-in="fadeInDown" data-out="fadeOutUp">
-                <li class="scroll active"><a href="#home">home</a></li>
-                <li class="scroll active"><a href="#list-topics">popular</a></li>
-                <li class="scroll"><a href="#works">how it works</a></li>
-                <li class="scroll active"><a href="#tool-list">ai tools</a></li>
-                <li class="scroll"><a href="#explore">explore</a></li>
-                <li class="scroll"><a href="#contact">contact</a></li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">Categories <b class="caret"></b></a>
-                    <ul class="dropdown-menu">
-                        {% for category in categories %}
-                        <li><a href="{% url 'tools_by_category' category %}">{{ category }}</a></li>
-                        {% endfor %}
-                    </ul>
-                </li>
-            </ul><!--/.nav -->
-        </div><!-- /.navbar-collapse -->
+		<div class="collapse navbar-collapse menu-ui-design" id="navbar-menu">
+			<ul class="nav navbar-nav navbar-right" data-in="fadeInDown" data-out="fadeOutUp">
+				<li class="scroll active"><a href="#home">home</a></li>
+				<li class="scroll active"><a href="#list-topics">popular</a></li>
+				<li class="scroll"><a href="#works">how it works</a></li>
+				<li class="scroll active"><a href="#tool-list">ai tools</a></li>
+				<li class="scroll"><a href="#explore">explore</a></li>
+				<li class="scroll"><a href="#contact">contact</a></li>
+				<li class="dropdown">
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown">Categories <b class="caret"></b></a>
+					<ul class="dropdown-menu">
+						{% for category in categories %}
+						<li><a href="{% url 'tools_by_category' category %}">{{ category }}</a></li>
+						{% endfor %}
+					</ul>
+				</li>
+			</ul>
+		</div><!-- /.navbar-collapse -->
+		
     </div><!--/.container-->
 </nav><!--/nav-->
 			    <!-- End Navigation -->
