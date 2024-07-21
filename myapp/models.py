@@ -5,7 +5,6 @@ class AITool(models.Model):
     tool_name = models.CharField(max_length=100)
     tool_purpose = models.CharField(max_length=100)
     category = models.CharField(max_length=100, default="")
-    description = models.CharField(max_length=500)
     tool_image = models.ImageField(upload_to="myapp/images", default="")
     tool_url = models.URLField(max_length=300, default="")
 
@@ -28,6 +27,7 @@ class Article(models.Model):
     para = models.TextField()
     url = models.URLField(max_length=300, default="")
     source = models.CharField(max_length=100, default="")  # New field
+    date=models.DateField(default='2000-01-01')
     def __str__(self):
         return self.name
 

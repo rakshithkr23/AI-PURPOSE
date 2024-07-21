@@ -33,7 +33,6 @@ def load_more_aitools(request):
             'tool_name': tool.tool_name,
             'tool_purpose': tool.tool_purpose,
             'category': tool.category,
-            'description': tool.description,
             'tool_image_url': tool.tool_image.url,
             'tool_url': tool.tool_url,
         })

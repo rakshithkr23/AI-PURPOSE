@@ -362,7 +362,10 @@
 												<button class="visit-btn" onclick="window.location.href='{{ article.url }}'">Visit</button>
 											</div>
 											<div class="col-sm-6 text-right">
-												<span class="source">{{ article.source }}</span>
+												<span class="source">{{ article.source }}<br></span>
+
+												<span class="date">{{ article.date }}<br></span>
+
 											</div>
 										</div>
 									</div>
@@ -384,21 +387,16 @@
 			<div class="container">
 				<div class="subscribe-title text-center">
 					<h2>
-						do you want to add your business listing with us?
+						do you want to create an account? 
 					</h2>
-					<p>
-						Listrace offer you to list your business with us and we very much able to promote your Business.
-					</p>
+					
 				</div>
 				<div class="row">
 					<div class="col-sm-12">
 						<div class="subscription-input-group">
-							<form action="#">
-								<input type="email" class="subscription-input-form" placeholder="Enter your email here">
-								<button class="appsLand-btn subscribe-btn" onclick="window.location.href='#'">
-									creat account
+								<button class="appsLand-btn subscribe-btn" onclick="window.location.href={% url 'signup' %}">
+									Sign up
 								</button>
-							</form>
 						</div>
 					</div>	
 				</div>
