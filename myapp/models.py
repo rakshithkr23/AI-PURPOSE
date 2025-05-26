@@ -27,7 +27,7 @@ class Article(models.Model):
     para = models.TextField()
     url = models.URLField(max_length=300, default="")
     source = models.CharField(max_length=100, default="")  # New field
-    date=models.DateField(default='2000-01-01')
+    date=models.DateField(null=True, blank=True)
     def __str__(self):
         return self.name
 

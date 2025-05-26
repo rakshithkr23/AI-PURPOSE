@@ -19,6 +19,6 @@ def main():
 if __name__ == '__main__':
     main()
 from django.contrib.auth.models import User
-user = User.objects.get(username='your_username')
-user.set_password('new_password')
+user = User.objects.get(username='admin')
+user.set_password('admin')
 user.save()
