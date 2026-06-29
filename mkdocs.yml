@@ -1,0 +1,43 @@
+site_name: AI-PURPOSE Documentation
+site_description: Complete documentation for the AI-PURPOSE machine learning codebase.
+site_url: https://rakshithkr23.github.io/AI-PURPOSE
+
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+plugins:
+  - search
+
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences
+  - admonition
+
+nav:
+  - Home: index.md
+  - Installation & Setup: setup.md
+  - Architecture Guide: architecture.md

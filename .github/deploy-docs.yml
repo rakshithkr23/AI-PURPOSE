@@ -1,0 +1,33 @@
+name: Deploy Documentation Site
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python Environment
+        uses: actions/setup-python@v5
+        with:
+          python-version: 3.x
+
+      - name: Initialize Dependency Cache
+        uses: actions/cache@v4
+        with:
+          key: ${{ github.ref }}
+          path: .cache
+
+      - name: Install MkDocs Material Engine
+        run: pip install mkdocs-material
+
+      - name: Compile and Deploy Site to GitHub Pages
+        run: mkdocs gh-deploy --force
