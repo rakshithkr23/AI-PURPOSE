@@ -11,3 +11,5 @@ media/
 
 # Environment Variables
 .env
+!mkdocs.yml
+!.github/workflows/deploy-docs.yml
